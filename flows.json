@@ -1,0 +1,719 @@
+[
+    {
+        "id": "697f742f17483ed9",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "mq1",
+        "type": "mqtt-broker",
+        "name": "Mosquitto",
+        "broker": "127.0.0.1",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true
+    },
+    {
+        "id": "03107e8fad8cc6d3",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false,
+        "allowDebugView": true
+    },
+    {
+        "id": "4a1bc701ce981223",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "52411c22338eb8e0",
+        "type": "ui-page",
+        "name": "Page 1",
+        "ui": "03107e8fad8cc6d3",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "4a1bc701ce981223",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": 0,
+                "cols": 3
+            },
+            {
+                "name": "Tablet",
+                "px": 576,
+                "cols": 6
+            },
+            {
+                "name": "Small Desktop",
+                "px": 768,
+                "cols": 9
+            },
+            {
+                "name": "Desktop",
+                "px": 1024,
+                "cols": 12
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "dbeaa2c50e068198",
+        "type": "ui-group",
+        "name": "Group 1",
+        "page": "52411c22338eb8e0",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "className": "",
+        "visible": true,
+        "disabled": false,
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "grpayar00000001",
+        "type": "ui-group",
+        "name": "Ayarlar",
+        "page": "52411c22338eb8e0",
+        "width": 6,
+        "height": 1,
+        "order": 2,
+        "className": "",
+        "visible": true,
+        "disabled": false,
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "in1",
+        "type": "mqtt in",
+        "z": "697f742f17483ed9",
+        "name": "kapak",
+        "topic": "ilackutusu/kapak",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "mq1",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 310,
+        "y": 400,
+        "wires": [
+            [
+                "db1",
+                "a03332e6cabdc3aa"
+            ]
+        ]
+    },
+    {
+        "id": "in2",
+        "type": "mqtt in",
+        "z": "697f742f17483ed9",
+        "name": "ilac",
+        "topic": "ilackutusu/ilac",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "mq1",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 310,
+        "y": 480,
+        "wires": [
+            [
+                "db1",
+                "3fcddcea2592a553"
+            ]
+        ]
+    },
+    {
+        "id": "db1",
+        "type": "debug",
+        "z": "697f742f17483ed9",
+        "name": "gelen veri",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 560,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "a03332e6cabdc3aa",
+        "type": "ui-text",
+        "z": "697f742f17483ed9",
+        "group": "dbeaa2c50e068198",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Kapak",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 490,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "3fcddcea2592a553",
+        "type": "ui-text",
+        "z": "697f742f17483ed9",
+        "group": "dbeaa2c50e068198",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Ilac",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 490,
+        "y": 600,
+        "wires": []
+    },
+    {
+        "id": "sa1",
+        "type": "inject",
+        "z": "697f742f17483ed9",
+        "name": "saat gonder",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "60",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "2",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 350,
+        "y": 280,
+        "wires": [
+            [
+                "sa2"
+            ]
+        ]
+    },
+    {
+        "id": "sa2",
+        "type": "function",
+        "z": "697f742f17483ed9",
+        "name": "saati yaz",
+        "func": "const d = new Date();\nconst p = n => String(n).padStart(2, '0');\nmsg.payload = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 560,
+        "y": 280,
+        "wires": [
+            [
+                "sa3"
+            ]
+        ]
+    },
+    {
+        "id": "sa3",
+        "type": "mqtt out",
+        "z": "697f742f17483ed9",
+        "name": "saat",
+        "topic": "ilackutusu/ayar/saat",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "mq1",
+        "x": 720,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "pin3",
+        "type": "mqtt in",
+        "z": "697f742f17483ed9",
+        "name": "durum",
+        "topic": "ilackutusu/durum",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "mq1",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 290,
+        "y": 680,
+        "wires": [
+            [
+                "ptx3"
+            ]
+        ]
+    },
+    {
+        "id": "pin4",
+        "type": "mqtt in",
+        "z": "697f742f17483ed9",
+        "name": "siradaki",
+        "topic": "ilackutusu/siradaki",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "mq1",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 290,
+        "y": 740,
+        "wires": [
+            [
+                "ptx4"
+            ]
+        ]
+    },
+    {
+        "id": "pin5",
+        "type": "mqtt in",
+        "z": "697f742f17483ed9",
+        "name": "dozlar",
+        "topic": "ilackutusu/dozlar",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "mq1",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 290,
+        "y": 800,
+        "wires": [
+            [
+                "ptx5"
+            ]
+        ]
+    },
+    {
+        "id": "pin6",
+        "type": "mqtt in",
+        "z": "697f742f17483ed9",
+        "name": "olay",
+        "topic": "ilackutusu/olay",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "mq1",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 290,
+        "y": 860,
+        "wires": [
+            [
+                "pfn1"
+            ]
+        ]
+    },
+    {
+        "id": "ptx3",
+        "type": "ui-text",
+        "z": "697f742f17483ed9",
+        "group": "dbeaa2c50e068198",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Durum",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 540,
+        "y": 680,
+        "wires": []
+    },
+    {
+        "id": "ptx4",
+        "type": "ui-text",
+        "z": "697f742f17483ed9",
+        "group": "dbeaa2c50e068198",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Siradaki doz",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 540,
+        "y": 740,
+        "wires": []
+    },
+    {
+        "id": "ptx5",
+        "type": "ui-text",
+        "z": "697f742f17483ed9",
+        "group": "dbeaa2c50e068198",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Doz saatleri",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 540,
+        "y": 800,
+        "wires": []
+    },
+    {
+        "id": "pfn1",
+        "type": "function",
+        "z": "697f742f17483ed9",
+        "name": "gecmis listesi",
+        "func": "let liste = flow.get('gecmis') || [];\nconst d = new Date();\nconst p = n => String(n).padStart(2, '0');\nliste.unshift(p(d.getDate()) + '.' + p(d.getMonth() + 1) + ' ' + msg.payload);\nliste = liste.slice(0, 5);\nflow.set('gecmis', liste);\nmsg.payload = liste.join(' | ');\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 860,
+        "wires": [
+            [
+                "ptx6"
+            ]
+        ]
+    },
+    {
+        "id": "ptx6",
+        "type": "ui-text",
+        "z": "697f742f17483ed9",
+        "group": "dbeaa2c50e068198",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Gecmis",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 740,
+        "y": 860,
+        "wires": []
+    },
+    {
+        "id": "pbt1",
+        "type": "ui-button",
+        "z": "697f742f17483ed9",
+        "group": "grpayar00000001",
+        "name": "",
+        "label": "Uyariyi sustur",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "1",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 310,
+        "y": 960,
+        "wires": [
+            [
+                "pmo1"
+            ]
+        ]
+    },
+    {
+        "id": "pmo1",
+        "type": "mqtt out",
+        "z": "697f742f17483ed9",
+        "name": "sustur",
+        "topic": "ilackutusu/ayar/sustur",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "mq1",
+        "x": 560,
+        "y": 960,
+        "wires": []
+    },
+    {
+        "id": "pti1",
+        "type": "ui-text-input",
+        "z": "697f742f17483ed9",
+        "group": "grpayar00000001",
+        "name": "",
+        "label": "Doz 1 saati",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "topic": "topic",
+        "topicType": "msg",
+        "mode": "time",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": true,
+        "sendOnDelay": false,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "sendOnClear": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "x": 310,
+        "y": 1020,
+        "wires": [
+            [
+                "pmo2"
+            ]
+        ]
+    },
+    {
+        "id": "pti2",
+        "type": "ui-text-input",
+        "z": "697f742f17483ed9",
+        "group": "grpayar00000001",
+        "name": "",
+        "label": "Doz 2 saati",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "topic": "topic",
+        "topicType": "msg",
+        "mode": "time",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": true,
+        "sendOnDelay": false,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "sendOnClear": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "x": 310,
+        "y": 1080,
+        "wires": [
+            [
+                "pmo3"
+            ]
+        ]
+    },
+    {
+        "id": "pti3",
+        "type": "ui-text-input",
+        "z": "697f742f17483ed9",
+        "group": "grpayar00000001",
+        "name": "",
+        "label": "Doz 3 saati",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "topic": "topic",
+        "topicType": "msg",
+        "mode": "time",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": true,
+        "sendOnDelay": false,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "sendOnClear": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "x": 310,
+        "y": 1140,
+        "wires": [
+            [
+                "pmo4"
+            ]
+        ]
+    },
+    {
+        "id": "pmo2",
+        "type": "mqtt out",
+        "z": "697f742f17483ed9",
+        "name": "doz1",
+        "topic": "ilackutusu/ayar/doz1",
+        "qos": "0",
+        "retain": "true",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "mq1",
+        "x": 560,
+        "y": 1020,
+        "wires": []
+    },
+    {
+        "id": "pmo3",
+        "type": "mqtt out",
+        "z": "697f742f17483ed9",
+        "name": "doz2",
+        "topic": "ilackutusu/ayar/doz2",
+        "qos": "0",
+        "retain": "true",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "mq1",
+        "x": 560,
+        "y": 1080,
+        "wires": []
+    },
+    {
+        "id": "pmo4",
+        "type": "mqtt out",
+        "z": "697f742f17483ed9",
+        "name": "doz3",
+        "topic": "ilackutusu/ayar/doz3",
+        "qos": "0",
+        "retain": "true",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "mq1",
+        "x": 560,
+        "y": 1140,
+        "wires": []
+    },
+    {
+        "id": "3d443759d98d648a",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.41.0"
+        }
+    }
+]
